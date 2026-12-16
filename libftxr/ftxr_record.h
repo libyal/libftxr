@@ -53,7 +53,7 @@ struct ftxr_record_header
 	 */
 	uint8_t file_identifier[ 8 ];
 
-	/* file reference
+	/* The file reference
 	 * Consists of 8 bytes
 	 */
 	uint8_t file_reference[ 8 ];
@@ -83,7 +83,7 @@ struct ftxr_record_header
 	 */
 	uint8_t unknown8[ 8 ];
 
-	/* THe record size
+	/* The record size
 	 * Consists of 4 bytes
 	 */
 	uint8_t record_size[ 4 ];

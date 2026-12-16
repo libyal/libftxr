@@ -16,8 +16,8 @@ libftxr_la_SOURCES = \
 	libftxr.c \
 	libftxr_debug.c libftxr_debug.h \
 	libftxr_definitions.h \
-	libftxr_extern.h \
 	libftxr_error.c libftxr_error.h \
+	libftxr_extern.h \
 	libftxr_libcerror.h \
 	libftxr_libcnotify.h \
 	libftxr_libfdatetime.h \

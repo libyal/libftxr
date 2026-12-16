@@ -98,7 +98,10 @@ int libftxr_record_initialize(
 		 "%s: unable to clear record.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_record );
+
+		return( -1 );
 	}
 	*record = (libftxr_record_t *) internal_record;
 
@@ -154,10 +157,10 @@ int libftxr_record_copy_from_byte_stream(
      size_t byte_stream_size,
      libcerror_error_t **error )
 {
-#ifdef TODO
+#if defined( TODO )
 	libftxr_internal_record_t *internal_record = NULL;
 #endif
-	static char *function                      = "libftxr_record_read";
+	static char *function                      = "libftxr_record_copy_from_byte_stream";
 
 	if( record == NULL )
 	{
@@ -170,7 +173,7 @@ int libftxr_record_copy_from_byte_stream(
 
 		return( -1 );
 	}
-#ifdef TODO
+#if defined( TODO )
 	internal_record = (libftxr_internal_record_t *) record;
 #endif
 
@@ -209,7 +212,8 @@ int libftxr_record_copy_from_byte_stream(
 		 0 );
 	}
 #endif
-	/* TODO implement */
+	/* TODO implement
+	 */
 
 #if defined( HAVE_DEBUG_OUTPUT )
 	if( libcnotify_verbose != 0 )

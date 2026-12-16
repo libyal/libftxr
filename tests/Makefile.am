@@ -16,9 +16,23 @@ check_AUTOTESTS = \
 	test_manpages
 
 check_PROGRAMS = \
+	ftxr_test_debug \
 	ftxr_test_error \
 	ftxr_test_record \
 	ftxr_test_support
+
+ftxr_test_debug_SOURCES = \
+	ftxr_test_debug.c \
+	ftxr_test_libcerror.h \
+	ftxr_test_libftxr.h \
+	ftxr_test_macros.h \
+	ftxr_test_memory.c ftxr_test_memory.h \
+	ftxr_test_unused.h
+
+ftxr_test_debug_LDADD = \
+	../libftxr/libftxr.la \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCERROR_LIBADD@
 
 ftxr_test_error_SOURCES = \
 	ftxr_test_error.c \

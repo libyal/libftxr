@@ -33,6 +33,13 @@
 #include "ftxr_test_memory.h"
 #include "ftxr_test_unused.h"
 
+uint8_t ftxr_test_record_data1[ 80 ] = {
+	0x01, 0x00, 0x00, 0x00, 0x17, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x3e, 0xd5, 0xde, 0xb1, 0x9d, 0x01,
+	0x50, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
 /* Tests the libftxr_record_initialize function
  * Returns 1 if successful or 0 if not
  */
@@ -235,7 +242,27 @@ int ftxr_test_record_free(
      void )
 {
 	libcerror_error_t *error = NULL;
+	libftxr_record_t *record = NULL;
 	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libftxr_record_free(
+	          &record,
+	          &error );
+
+	FTXR_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FTXR_TEST_ASSERT_IS_NULL(
+	 "record",
+	 record );
+
+	FTXR_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Test error cases
 	 */
@@ -266,6 +293,199 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libftxr_record_copy_from_byte_stream function
+ * Returns 1 if successful or 0 if not
+ */
+int ftxr_test_record_copy_from_byte_stream(
+     void )
+{
+	libcerror_error_t *error = NULL;
+	libftxr_record_t *record = NULL;
+	int result               = 0;
+
+	/* Initialize test
+	 */
+	result = libftxr_record_initialize(
+	          &record,
+	          &error );
+
+	FTXR_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FTXR_TEST_ASSERT_IS_NOT_NULL(
+	 "record",
+	 record );
+
+	FTXR_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libftxr_record_copy_from_byte_stream(
+	          record,
+	          ftxr_test_record_data1,
+	          80,
+	          &error );
+
+	FTXR_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FTXR_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Read the data twice to catch issues with previous set values
+	 */
+	result = libftxr_record_copy_from_byte_stream(
+	          record,
+	          ftxr_test_record_data1,
+	          80,
+	          &error );
+
+	FTXR_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FTXR_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libftxr_record_copy_from_byte_stream(
+	          NULL,
+	          ftxr_test_record_data1,
+	          80,
+	          &error );
+
+	FTXR_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FTXR_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libftxr_record_copy_from_byte_stream(
+	          record,
+	          NULL,
+	          80,
+	          &error );
+
+	FTXR_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FTXR_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libftxr_record_copy_from_byte_stream(
+	          record,
+	          ftxr_test_record_data1,
+	          (size_t) SSIZE_MAX + 1,
+	          &error );
+
+	FTXR_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FTXR_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Byte stream too small
+	 */
+	result = libftxr_record_copy_from_byte_stream(
+	          record,
+	          ftxr_test_record_data1,
+	          0,
+	          &error );
+
+	FTXR_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FTXR_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libftxr_record_copy_from_byte_stream(
+	          record,
+	          ftxr_test_record_data1,
+	          79,
+	          &error );
+
+	FTXR_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FTXR_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libftxr_record_free(
+	          &record,
+	          &error );
+
+	FTXR_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FTXR_TEST_ASSERT_IS_NULL(
+	 "record",
+	 record );
+
+	FTXR_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( record != NULL )
+	{
+		libftxr_record_free(
+		 &record,
+		 NULL );
+	}
+	return( 0 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -289,7 +509,9 @@ int main(
 	 "libftxr_record_free",
 	 ftxr_test_record_free );
 
-	/* TODO: add tests for libftxr_record_copy_from_byte_stream */
+	FTXR_TEST_RUN(
+	 "libftxr_record_copy_from_byte_stream",
+	 ftxr_test_record_copy_from_byte_stream );
 
 	return( EXIT_SUCCESS );
 
